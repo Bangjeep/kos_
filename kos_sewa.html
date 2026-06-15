@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NestKos – Sewa Kos & Penginapan Nyaman</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ── TOKEN SYSTEM ─────────────────────────────────────── */
+    :root {
+      --cream:       #F7F2E8;
+      --cream-deep:  #EDE5D4;
+      --cream-card:  #FAF6EE;
+      --blush:       #D9B99B;
+      --blush-dark:  #C4956A;
+      --sage:        #8FA68E;
+      --text-main:   #3A2E22;
+      --text-muted:  #7D6B57;
+      --white:       #FFFFFF;
+
+      --ff-display: 'Playfair Display', Georgia, serif;
+      --ff-body:    'DM Sans', system-ui, sans-serif;
+
+      --radius-card: 18px;
+      --shadow-soft: 0 6px 30px rgba(58,46,34,.09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      background: var(--cream);
+      color: var(--text-main);
+      font-family: var(--ff-body);
+      font-weight: 400;
+      scroll-behavior: smooth;
+    }
+
+    /* ── TYPOGRAPHY ───────────────────────────────────────── */
+    h1, h2, h3, h4 { font-family: var(--ff-display); }
+    .eyebrow {
+      font-size: .75rem; font-weight: 500; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--blush-dark);
+    }
+    .section-title { font-size: clamp(1.7rem, 3.5vw, 2.6rem); line-height: 1.2; }
+    .lead-text { color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; }
+
+    /* ── NAVBAR ───────────────────────────────────────────── */
+    #mainNav {
+      background: rgba(247,242,232,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--cream-deep);
+      transition: box-shadow .3s;
+    }
+    #mainNav.scrolled { box-shadow: 0 2px 18px rgba(58,46,34,.10); }
+    .navbar-brand {
+      font-family: var(--ff-display); font-size: 1.45rem;
+      color: var(--text-main) !important;
+    }
+    .navbar-brand span { color: var(--blush-dark); }
+    .nav-link {
+      font-size: .9rem; font-weight: 500; color: var(--text-muted) !important;
+      padding: .4rem .85rem !important; border-radius: 20px;
+      transition: background .2s, color .2s;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--cream-deep); color: var(--text-main) !important;
+    }
+    .btn-nav {
+      background: var(--blush-dark); color: var(--white) !important;
+      border-radius: 20px; padding: .4rem 1.1rem !important;
+      font-weight: 500 !important;
+    }
+    .btn-nav:hover { background: #a87650 !important; }
+    .navbar-toggler { border: none; }
+    .navbar-toggler:focus { box-shadow: none; }
+
+    /* ── HERO SLIDER ──────────────────────────────────────── */
+    #heroSlider { margin-top: 70px; }
+    .slide-wrap {
+      position: relative; height: 540px; overflow: hidden;
+      border-radius: 0 0 40px 40px;
+    }
+    .slide-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(.72);
+    }
+    .slide-caption {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 1.5rem;
+    }
+    .slide-caption h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      color: var(--white); text-shadow: 0 2px 14px rgba(0,0,0,.3);
+      max-width: 700px;
+    }
+    .slide-caption p {
+      color: rgba(255,255,255,.88); font-size: 1.1rem; max-width: 520px;
+    }
+    .btn-primary-custom {
+      background: var(--blush-dark); border: none; color: var(--white);
+      border-radius: 30px; padding: .7rem 2rem; font-weight: 500;
+      font-family: var(--ff-body); transition: background .2s, transform .15s;
+    }
+    .btn-primary-custom:hover { background: #a87650; transform: translateY(-2px); }
+    .btn-outline-custom {
+      border: 2px solid rgba(255,255,255,.7); color: var(--white);
+      border-radius: 30px; padding: .65rem 1.8rem; font-weight: 500;
+      font-family: var(--ff-body); background: transparent;
+      transition: background .2s, color .2s;
+    }
+    .btn-outline-custom:hover { background: rgba(255,255,255,.15); }
+    /* Carousel controls */
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon { filter: invert(0); }
+    .carousel-indicators [data-bs-target] {
+      background-color: var(--blush); border-radius: 50%; width: 10px; height: 10px;
+    }
+
+    /* ── SECTION UTILS ────────────────────────────────────── */
+    .section-pad { padding: 80px 0; }
+    .divider-line {
+      width: 48px; height: 3px; background: var(--blush-dark);
+      border-radius: 2px; margin: .75rem 0 1.25rem;
+    }
+
+    /* ── 3-COLUMN CARDS ───────────────────────────────────── */
+    #kamar { background: var(--cream); }
+    .room-card {
+      background: var(--cream-card);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: transform .25s, box-shadow .25s;
+      height: 100%;
+    }
+    .room-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 40px rgba(58,46,34,.13);
+    }
+    .room-card img {
+      width: 100%; height: 210px; object-fit: cover;
+      transition: transform .4s;
+    }
+    .room-card:hover img { transform: scale(1.04); }
+    .room-card .card-body { padding: 1.4rem 1.5rem 1.6rem; }
+    .badge-tag {
+      background: var(--cream-deep); color: var(--blush-dark);
+      font-size: .7rem; font-weight: 600; letter-spacing: .05em;
+      border-radius: 12px; padding: .28rem .75rem;
+      text-transform: uppercase;
+    }
+    .price-tag {
+      font-family: var(--ff-display);
+      font-size: 1.35rem; color: var(--blush-dark); font-weight: 700;
+    }
+    .price-tag small { font-family: var(--ff-body); font-size: .8rem; color: var(--text-muted); font-weight: 400; }
+    .facility-list {
+      list-style: none; padding: 0; margin: .8rem 0 0;
+      display: flex; flex-wrap: wrap; gap: .4rem;
+    }
+    .facility-list li {
+      background: var(--cream-deep); border-radius: 10px;
+      font-size: .78rem; padding: .22rem .65rem; color: var(--text-muted);
+    }
+    .btn-card {
+      background: transparent; border: 1.5px solid var(--blush-dark);
+      color: var(--blush-dark); border-radius: 20px;
+      padding: .45rem 1.2rem; font-size: .88rem; font-weight: 500;
+      transition: background .2s, color .2s;
+    }
+    .btn-card:hover { background: var(--blush-dark); color: var(--white); }
+
+    /* ── 2-COLUMN FEATURE ROWS ────────────────────────────── */
+    #fasilitas { background: var(--cream-deep); }
+    .feature-row { align-items: center; gap: 0; }
+    .feature-img {
+      border-radius: var(--radius-card);
+      overflow: hidden; box-shadow: var(--shadow-soft);
+    }
+    .feature-img img { width: 100%; height: 340px; object-fit: cover; display: block; }
+    .feature-text { padding: 2rem 1rem; }
+    .feature-text h3 { font-size: clamp(1.5rem, 2.8vw, 2rem); }
+    .check-list {
+      list-style: none; padding: 0; margin: 1rem 0 1.5rem;
+    }
+    .check-list li {
+      display: flex; align-items: flex-start; gap: .6rem;
+      margin-bottom: .55rem; font-size: .95rem; color: var(--text-muted);
+    }
+    .check-list li i { color: var(--sage); margin-top: 2px; flex-shrink: 0; }
+
+    /* ── STATS BAR ────────────────────────────────────────── */
+    #stats { background: var(--blush-dark); }
+    .stat-item { text-align: center; padding: 2rem 1rem; }
+    .stat-num {
+      font-family: var(--ff-display); font-size: 2.8rem;
+      color: var(--white); line-height: 1;
+    }
+    .stat-label { color: rgba(255,255,255,.78); font-size: .88rem; margin-top: .3rem; }
+
+    /* ── LOKASI ───────────────────────────────────────────── */
+    #lokasi { background: var(--cream); }
+    .map-wrap {
+      border-radius: var(--radius-card); overflow: hidden;
+      box-shadow: var(--shadow-soft); height: 360px;
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .info-card {
+      background: var(--cream-card);
+      border-radius: var(--radius-card);
+      padding: 1.8rem 2rem;
+      box-shadow: var(--shadow-soft);
+      height: 100%;
+    }
+    .info-row {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.2rem;
+    }
+    .info-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--cream-deep);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 1.1rem; color: var(--blush-dark);
+    }
+
+    /* ── KONTAK ───────────────────────────────────────────── */
+    #kontak { background: var(--cream-deep); }
+    .contact-form-wrap {
+      background: var(--cream-card);
+      border-radius: var(--radius-card);
+      padding: 2.4rem 2.2rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .form-control, .form-select {
+      border: 1.5px solid var(--cream-deep);
+      background: var(--cream);
+      border-radius: 12px; padding: .7rem 1rem;
+      font-family: var(--ff-body); color: var(--text-main);
+      transition: border-color .2s;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--blush-dark);
+      background: var(--cream);
+      box-shadow: 0 0 0 3px rgba(196,149,106,.15);
+    }
+    .form-label { font-size: .85rem; font-weight: 500; color: var(--text-muted); }
+    .btn-submit {
+      background: var(--blush-dark); border: none; color: var(--white);
+      border-radius: 30px; padding: .75rem 2.4rem; font-weight: 500;
+      font-family: var(--ff-body); transition: background .2s;
+    }
+    .btn-submit:hover { background: #a87650; }
+    .social-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--cream-deep); color: var(--blush-dark);
+      font-size: 1.15rem; text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .social-link:hover { background: var(--blush-dark); color: var(--white); }
+
+    /* ── FOOTER ───────────────────────────────────────────── */
+    footer {
+      background: var(--text-main); color: rgba(255,255,255,.75);
+      padding: 60px 0 28px;
+    }
+    footer .brand {
+      font-family: var(--ff-display); font-size: 1.6rem;
+      color: var(--white);
+    }
+    footer .brand span { color: var(--blush); }
+    footer h6 {
+      font-family: var(--ff-body); font-weight: 600;
+      color: var(--white); font-size: .85rem;
+      text-transform: uppercase; letter-spacing: .08em;
+      margin-bottom: 1rem;
+    }
+    footer a {
+      color: rgba(255,255,255,.6); text-decoration: none; font-size: .9rem;
+      display: block; margin-bottom: .45rem; transition: color .2s;
+    }
+    footer a:hover { color: var(--blush); }
+    .footer-divider { border-color: rgba(255,255,255,.1); }
+    .footer-bottom {
+      font-size: .82rem; color: rgba(255,255,255,.45);
+      padding-top: 1.2rem; text-align: center;
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 767px) {
+      .slide-wrap { height: 380px; }
+      .feature-img img { height: 240px; }
+      .map-wrap { height: 260px; }
+      .contact-form-wrap { padding: 1.6rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ 1. HEADER / NAVBAR ══════════════ -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#beranda">Nest<span>Kos</span></a>
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list fs-4" style="color:var(--text-main)"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link active" href="#beranda">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kamar">Sewa</a></li>
+        <li class="nav-item"><a class="nav-link" href="#fasilitas">Fasilitas</a></li>
+        <li class="nav-item"><a class="nav-link" href="#lokasi">Lokasi</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+        <li class="nav-item ms-lg-2">
+          <a class="nav-link btn-nav" href="#kamar">Pesan Sekarang</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ══════════════ 2. HERO SLIDER ══════════════ -->
+<section id="beranda">
+  <div id="heroSlider" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4500">
+
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="2"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <div class="slide-wrap">
+          <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1400&q=80" alt="Kamar Kos Nyaman"/>
+          <div class="slide-caption">
+            <p class="eyebrow mb-2">✦ Hunian Terbaik Pilihan Anda</p>
+            <h1>Kos Nyaman, Harga Bersahabat</h1>
+            <p class="mt-2 mb-4">Temukan kamar impian Anda dengan suasana hangat dan fasilitas lengkap di lokasi strategis.</p>
+            <div class="d-flex gap-3 flex-wrap justify-content-center">
+              <button class="btn btn-primary-custom" onclick="$('#kamar')[0].scrollIntoView({behavior:'smooth'})">Lihat Kamar</button>
+              <button class="btn btn-outline-custom" onclick="$('#kontak')[0].scrollIntoView({behavior:'smooth'})">Hubungi Kami</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <div class="slide-wrap">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1400&q=80" alt="Ruang Bersama"/>
+          <div class="slide-caption">
+            <p class="eyebrow mb-2">✦ Fasilitas Lengkap</p>
+            <h1>Ruang Living Bersama yang Homey</h1>
+            <p class="mt-2 mb-4">Area bersama yang bersih, nyaman, dan terjaga — tempat bersosialisasi yang menyenangkan.</p>
+            <div class="d-flex gap-3 flex-wrap justify-content-center">
+              <button class="btn btn-primary-custom" onclick="$('#fasilitas')[0].scrollIntoView({behavior:'smooth'})">Fasilitas Kami</button>
+              <button class="btn btn-outline-custom" onclick="$('#kamar')[0].scrollIntoView({behavior:'smooth'})">Cek Harga</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Slide 3 -->
+      <div class="carousel-item">
+        <div class="slide-wrap">
+          <img src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?w=1400&q=80" alt="Lokasi Strategis"/>
+          <div class="slide-caption">
+            <p class="eyebrow mb-2">✦ Lokasi Strategis</p>
+            <h1>Dekat Kampus, Pusat Kota & Transportasi</h1>
+            <p class="mt-2 mb-4">Akses mudah ke segala penjuru kota — hidup lebih efisien dan bebas hambatan.</p>
+            <div class="d-flex gap-3 flex-wrap justify-content-center">
+              <button class="btn btn-primary-custom" onclick="$('#lokasi')[0].scrollIntoView({behavior:'smooth'})">Lihat Lokasi</button>
+              <button class="btn btn-outline-custom" onclick="$('#kontak')[0].scrollIntoView({behavior:'smooth'})">Tanya Sekarang</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</section>
+
+
+<!-- ══════════════ 3. PILIHAN KAMAR (3-COLUMN + TOP IMAGE) ══════════════ -->
+<section id="kamar" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="eyebrow">Pilihan Hunian</p>
+      <div class="divider-line mx-auto"></div>
+      <h2 class="section-title">Tipe Kamar Tersedia</h2>
+      <p class="lead-text mt-2 mx-auto" style="max-width:520px">
+        Pilih tipe kamar yang sesuai kebutuhan — dari yang ekonomis hingga premium, semua tersedia untuk Anda.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Card 1 -->
+      <div class="col-12 col-md-4">
+        <div class="room-card">
+          <div style="overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&q=80" alt="Kamar Standar"/>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge-tag">Standar</span>
+              <div class="price-tag">Rp 800rb <small>/ bulan</small></div>
+            </div>
+            <h5 style="font-family:var(--ff-display);font-size:1.15rem;margin:.4rem 0 .2rem">Kamar Standar</h5>
+            <p style="font-size:.88rem;color:var(--text-muted);margin:0">Cocok untuk mahasiswa dan pekerja muda yang butuh hunian bersih dan terjangkau.</p>
+            <ul class="facility-list">
+              <li><i class="bi bi-wifi"></i> WiFi</li>
+              <li><i class="bi bi-droplet"></i> Kamar Mandi Bersama</li>
+              <li><i class="bi bi-fan"></i> Kipas Angin</li>
+            </ul>
+            <button class="btn btn-card mt-3 w-100" onclick="$('#kontak')[0].scrollIntoView({behavior:'smooth'})">Pesan Kamar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-md-4">
+        <div class="room-card" style="outline: 2px solid var(--blush-dark);">
+          <div style="overflow:hidden; position:relative;">
+            <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&q=80" alt="Kamar Deluxe"/>
+            <span style="position:absolute;top:12px;right:12px;background:var(--blush-dark);color:#fff;font-size:.7rem;font-weight:600;border-radius:10px;padding:.25rem .7rem;letter-spacing:.04em;">POPULER</span>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge-tag">Deluxe</span>
+              <div class="price-tag">Rp 1,2jt <small>/ bulan</small></div>
+            </div>
+            <h5 style="font-family:var(--ff-display);font-size:1.15rem;margin:.4rem 0 .2rem">Kamar Deluxe</h5>
+            <p style="font-size:.88rem;color:var(--text-muted);margin:0">Kamar luas dengan kamar mandi dalam dan AC — kenyamanan lebih untuk produktivitas Anda.</p>
+            <ul class="facility-list">
+              <li><i class="bi bi-wifi"></i> WiFi Cepat</li>
+              <li><i class="bi bi-door-open"></i> KM Dalam</li>
+              <li><i class="bi bi-snow"></i> AC</li>
+              <li><i class="bi bi-plug"></i> Lemari</li>
+            </ul>
+            <button class="btn btn-card mt-3 w-100" style="background:var(--blush-dark);color:#fff;" onclick="$('#kontak')[0].scrollIntoView({behavior:'smooth'})">Pesan Kamar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-12 col-md-4">
+        <div class="room-card">
+          <div style="overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=600&q=80" alt="Kamar Premium"/>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge-tag">Premium</span>
+              <div class="price-tag">Rp 1,8jt <small>/ bulan</small></div>
+            </div>
+            <h5 style="font-family:var(--ff-display);font-size:1.15rem;margin:.4rem 0 .2rem">Kamar Premium</h5>
+            <p style="font-size:.88rem;color:var(--text-muted);margin:0">Suite eksklusif dengan pemandangan terbaik — cocok untuk profesional yang menginginkan privasi penuh.</p>
+            <ul class="facility-list">
+              <li><i class="bi bi-wifi"></i> WiFi 100Mbps</li>
+              <li><i class="bi bi-door-open"></i> KM Dalam</li>
+              <li><i class="bi bi-snow"></i> AC</li>
+              <li><i class="bi bi-tv"></i> Smart TV</li>
+            </ul>
+            <button class="btn btn-card mt-3 w-100" onclick="$('#kontak')[0].scrollIntoView({behavior:'smooth'})">Pesan Kamar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ STATS BAR ══════════════ -->
+<section id="stats">
+  <div class="container">
+    <div class="row g-0">
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-num" id="counter1">0</div>
+          <div class="stat-label">Kamar Tersedia</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-num" id="counter2">0</div>
+          <div class="stat-label">Penghuni Aktif</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-num" id="counter3">0</div>
+          <div class="stat-label">Tahun Berpengalaman</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <div class="stat-num" id="counter4">0</div>
+          <div class="stat-label">Rating Penghuni ⭐</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ 4. FASILITAS (2-COLUMN LEFT-RIGHT IMAGE) ══════════════ -->
+<section id="fasilitas" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="eyebrow">Fasilitas & Keunggulan</p>
+      <div class="divider-line mx-auto"></div>
+      <h2 class="section-title">Kami Hadirkan Lebih dari Sekadar Kamar</h2>
+    </div>
+
+    <!-- Row 1 — Gambar Kiri -->
+    <div class="row feature-row g-5 mb-5">
+      <div class="col-12 col-md-6">
+        <div class="feature-img">
+          <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800&q=80" alt="Dapur Bersama"/>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 feature-text">
+        <p class="eyebrow">Fasilitas Umum</p>
+        <div class="divider-line"></div>
+        <h3>Dapur Bersama yang Bersih & Lengkap</h3>
+        <p class="lead-text mt-2">Masak sendiri jadi lebih menyenangkan. Dapur kami dilengkapi peralatan memasak modern yang terawat, lemari es bersama, dan meja makan yang nyaman.</p>
+        <ul class="check-list">
+          <li><i class="bi bi-check-circle-fill"></i> Kompor gas & peralatan masak tersedia</li>
+          <li><i class="bi bi-check-circle-fill"></i> Lemari pendingin kapasitas besar</li>
+          <li><i class="bi bi-check-circle-fill"></i> Microwave & pemanas air</li>
+          <li><i class="bi bi-check-circle-fill"></i> Dibersihkan setiap hari oleh petugas</li>
+        </ul>
+        <button class="btn btn-primary-custom" onclick="$('#kontak')[0].scrollIntoView({behavior:'smooth'})">Tanya Lebih Lanjut</button>
+      </div>
+    </div>
+
+    <!-- Row 2 — Gambar Kanan -->
+    <div class="row feature-row g-5 flex-md-row-reverse">
+      <div class="col-12 col-md-6">
+        <div class="feature-img">
+          <img src="https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=800&q=80" alt="Area Parkir & Keamanan"/>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 feature-text">
+        <p class="eyebrow">Keamanan & Kenyamanan</p>
+        <div class="divider-line"></div>
+        <h3>Keamanan 24 Jam, Parkir Luas & Gratis</h3>
+        <p class="lead-text mt-2">Kami serius soal keamanan. CCTV terpasang di seluruh area, penjaga malam aktif, dan akses masuk menggunakan kunci digital untuk privasi Anda.</p>
+        <ul class="check-list">
+          <li><i class="bi bi-check-circle-fill"></i> CCTV 24 jam di seluruh area</li>
+          <li><i class="bi bi-check-circle-fill"></i> Penjaga keamanan malam hari</li>
+          <li><i class="bi bi-check-circle-fill"></i> Parkir motor & mobil gratis</li>
+          <li><i class="bi bi-check-circle-fill"></i> Kunci digital sistem pintu kamar</li>
+        </ul>
+        <button class="btn btn-primary-custom" onclick="$('#kontak')[0].scrollIntoView({behavior:'smooth'})">Tanya Lebih Lanjut</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ LOKASI ══════════════ -->
+<section id="lokasi" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="eyebrow">Temukan Kami</p>
+      <div class="divider-line mx-auto"></div>
+      <h2 class="section-title">Lokasi Strategis di Pusat Kota</h2>
+      <p class="lead-text mt-2 mx-auto" style="max-width:480px">Mudah dijangkau dari kampus, stasiun, dan pusat perbelanjaan.</p>
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+      <div class="col-12 col-lg-7">
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3955.5895394617566!2d110.82772797594228!3d-7.5698555924793125!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a168a0a58b963%3A0xb16c88fcf32804f0!2sSolo%2C%20Kota%20Surakarta%2C%20Jawa%20Tengah!5e0!3m2!1sid!2sid!4v1716800000000!5m2!1sid!2sid"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+      <div class="col-12 col-lg-5">
+        <div class="info-card">
+          <h4 style="font-family:var(--ff-display);font-size:1.4rem;margin-bottom:1.4rem">Informasi Lokasi</h4>
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <div>
+              <div style="font-weight:500;font-size:.9rem">Alamat Lengkap</div>
+              <div style="color:var(--text-muted);font-size:.88rem;margin-top:.2rem">Jl. Menteri Supeno No. 12, Manahan, Banjarsari, Surakarta, Jawa Tengah 57139</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-building"></i></div>
+            <div>
+              <div style="font-weight:500;font-size:.9rem">Dekat Dengan</div>
+              <div style="color:var(--text-muted);font-size:.88rem;margin-top:.2rem">UNS Solo (1.2 km) · Stadion Manahan (500 m) · Solo Paragon Mall (2 km)</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon"><i class="bi bi-clock-fill"></i></div>
+            <div>
+              <div style="font-weight:500;font-size:.9rem">Jam Operasional</div>
+              <div style="color:var(--text-muted);font-size:.88rem;margin-top:.2rem">Senin – Sabtu: 08.00 – 20.00 WIB<br>Minggu: 10.00 – 17.00 WIB</div>
+            </div>
+          </div>
+          <div class="info-row" style="margin-bottom:0">
+            <div class="info-icon"><i class="bi bi-telephone-fill"></i></div>
+            <div>
+              <div style="font-weight:500;font-size:.9rem">Hubungi Pengelola</div>
+              <div style="color:var(--text-muted);font-size:.88rem;margin-top:.2rem">
+                <a href="tel:+6281234567890" style="color:var(--blush-dark);text-decoration:none">+62 812-3456-7890</a>
+              </div>
+            </div>
+          </div>
+          <a href="https://maps.google.com" target="_blank" class="btn btn-primary-custom mt-4 d-inline-block text-decoration-none">
+            <i class="bi bi-map me-1"></i> Buka di Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ KONTAK ══════════════ -->
+<section id="kontak" class="section-pad">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="eyebrow">Hubungi Kami</p>
+      <div class="divider-line mx-auto"></div>
+      <h2 class="section-title">Ada Pertanyaan? Kami Siap Membantu</h2>
+      <p class="lead-text mt-2 mx-auto" style="max-width:460px">Isi formulir di bawah atau langsung hubungi kami via WhatsApp — respons cepat dijamin.</p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-8">
+        <div class="contact-form-wrap">
+          <div class="row g-3">
+            <div class="col-12 col-sm-6">
+              <label class="form-label">Nama Lengkap</label>
+              <input type="text" class="form-control" id="inputNama" placeholder="Budi Santoso"/>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="form-label">Nomor WhatsApp</label>
+              <input type="tel" class="form-control" placeholder="+62 8xx-xxxx-xxxx"/>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="form-label">Tipe Kamar Diminati</label>
+              <select class="form-select">
+                <option value="">Pilih tipe...</option>
+                <option>Standar – Rp 800rb/bulan</option>
+                <option>Deluxe – Rp 1.200rb/bulan</option>
+                <option>Premium – Rp 1.800rb/bulan</option>
+              </select>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="form-label">Rencana Masuk</label>
+              <input type="date" class="form-control"/>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Pesan atau Pertanyaan</label>
+              <textarea class="form-control" rows="4" placeholder="Tulis pertanyaan atau permintaan khusus Anda..."></textarea>
+            </div>
+            <div class="col-12 d-flex justify-content-between align-items-center flex-wrap gap-3">
+              <div class="d-flex gap-2">
+                <a href="#" class="social-link" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                <a href="#" class="social-link" title="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="social-link" title="Facebook"><i class="bi bi-facebook"></i></a>
+              </div>
+              <button class="btn btn-submit" id="btnKirim">
+                <i class="bi bi-send me-2"></i>Kirim Pesan
+              </button>
+            </div>
+          </div>
+          <!-- Toast Sukses -->
+          <div id="toastSukses" class="mt-3 p-3 rounded-3 d-none" style="background:#e8f5e9;border:1px solid #a5d6a7;color:#2e7d32;font-size:.9rem;">
+            <i class="bi bi-check-circle-fill me-2"></i>Pesan berhasil dikirim! Kami akan menghubungi Anda segera.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ 5. FOOTER ══════════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <!-- Brand -->
+      <div class="col-12 col-md-4">
+        <div class="brand mb-3">Nest<span>Kos</span></div>
+        <p style="font-size:.9rem;line-height:1.7;max-width:280px">Hunian kos dan penginapan nyaman di Surakarta dengan layanan terbaik untuk mahasiswa dan profesional muda.</p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-link" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.7)"><i class="bi bi-whatsapp"></i></a>
+          <a href="#" class="social-link" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.7)"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-link" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.7)"><i class="bi bi-tiktok"></i></a>
+        </div>
+      </div>
+      <!-- Menu -->
+      <div class="col-6 col-md-2">
+        <h6>Navigasi</h6>
+        <a href="#beranda">Beranda</a>
+        <a href="#kamar">Tipe Kamar</a>
+        <a href="#fasilitas">Fasilitas</a>
+        <a href="#lokasi">Lokasi</a>
+        <a href="#kontak">Kontak</a>
+      </div>
+      <!-- Tipe -->
+      <div class="col-6 col-md-2">
+        <h6>Tipe Kamar</h6>
+        <a href="#kamar">Kamar Standar</a>
+        <a href="#kamar">Kamar Deluxe</a>
+        <a href="#kamar">Kamar Premium</a>
+        <a href="#kamar">Penginapan Harian</a>
+      </div>
+      <!-- Kontak -->
+      <div class="col-12 col-md-4">
+        <h6>Kontak</h6>
+        <a href="tel:+6281234567890"><i class="bi bi-telephone me-2"></i>+62 812-3456-7890</a>
+        <a href="mailto:nestbookings@gmail.com"><i class="bi bi-envelope me-2"></i>nestkos@gmail.com</a>
+        <a href="#lokasi"><i class="bi bi-geo-alt me-2"></i>Jl. Menteri Supeno No. 12, Surakarta</a>
+        <a href="#"><i class="bi bi-clock me-2"></i>Buka 08.00 – 20.00 WIB</a>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-bottom">
+      &copy; 2025 NestKos Surakarta. Semua hak cipta dilindungi.
+    </div>
+  </div>
+</footer>
+
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+$(function () {
+
+  /* ── Navbar scroll effect ── */
+  $(window).on('scroll', function () {
+    if ($(this).scrollTop() > 50) {
+      $('#mainNav').addClass('scrolled');
+    } else {
+      $('#mainNav').removeClass('scrolled');
+    }
+  });
+
+  /* ── Active nav link on scroll ── */
+  const sections = ['beranda','kamar','fasilitas','lokasi','kontak'];
+  $(window).on('scroll', function () {
+    let pos = $(this).scrollTop() + 100;
+    sections.forEach(id => {
+      const el = $('#' + id);
+      if (el.length) {
+        if (pos >= el.offset().top && pos < el.offset().top + el.outerHeight()) {
+          $('.nav-link').removeClass('active');
+          $(`.nav-link[href="#${id}"]`).addClass('active');
+        }
+      }
+    });
+  });
+
+  /* ── Counter animation ── */
+  const targets = { counter1: 48, counter2: 132, counter3: 8, counter4: 4.9 };
+  let counted = false;
+  function runCounters() {
+    if (counted) return; counted = true;
+    Object.keys(targets).forEach(id => {
+      const end = targets[id];
+      const isDecimal = !Number.isInteger(end);
+      $({ val: 0 }).animate({ val: end }, {
+        duration: 1800,
+        easing: 'swing',
+        step: function () {
+          $('#' + id).text(isDecimal ? this.val.toFixed(1) : Math.ceil(this.val));
+        },
+        complete: function () {
+          $('#' + id).text(isDecimal ? end.toFixed(1) : end);
+        }
+      });
+    });
+  }
+  const statsTop = $('#stats').offset().top;
+  $(window).on('scroll', function () {
+    if ($(this).scrollTop() + $(window).height() > statsTop + 80) runCounters();
+  });
+
+  /* ── Form submit ── */
+  $('#btnKirim').on('click', function () {
+    const nama = $('#inputNama').val().trim();
+    if (!nama) { $('#inputNama').focus(); return; }
+    $(this).prop('disabled', true).html('<span class="spinner-border spinner-border-sm me-2"></span>Mengirim...');
+    setTimeout(() => {
+      $(this).prop('disabled', false).html('<i class="bi bi-send me-2"></i>Kirim Pesan');
+      $('#toastSukses').removeClass('d-none');
+      setTimeout(() => $('#toastSukses').addClass('d-none'), 5000);
+    }, 1400);
+  });
+
+  /* ── Smooth scroll for all anchor links ── */
+  $('a[href^="#"]').on('click', function (e) {
+    const target = $(this.getAttribute('href'));
+    if (target.length) {
+      e.preventDefault();
+      $('html, body').animate({ scrollTop: target.offset().top - 70 }, 600);
+      // close mobile nav
+      $('#navMenu').collapse('hide');
+    }
+  });
+
+});
+</script>
+</body>
+</html>
